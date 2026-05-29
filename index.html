@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b2723">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Criadas Prompt">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Prompt Builder Criadas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Prompt Builder Criadas</h1>
+        <p>Motor de escenas para uniformes, tareas y composición.</p>
+      </div>
+      <button id="installBtn" class="pill hidden" type="button">Instalar</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls-panel">
+        <div class="tabs" role="tablist" aria-label="Secciones">
+          <button class="tab active" data-tab="personaje" type="button">Personaje</button>
+          <button class="tab" data-tab="uniforme" type="button">Uniforme</button>
+          <button class="tab" data-tab="escena" type="button">Escena</button>
+          <button class="tab" data-tab="composicion" type="button">Composición</button>
+          <button class="tab" data-tab="actuacion" type="button">Actuación</button>
+        </div>
+
+        <div class="tabpane active" id="tab-personaje">
+          <h2>Personaje</h2>
+          <div class="field">
+            <label for="character">Referencia / personaje</label>
+            <select id="character"></select>
+          </div>
+          <div class="field">
+            <label for="customCharacter">Descripción personalizada</label>
+            <input id="customCharacter" placeholder="Ej. mujer de 42 años, moño bajo..." />
+          </div>
+          <div class="field two">
+            <div>
+              <label for="age">Edad aparente</label>
+              <input id="age" value="realistic adult woman, age consistent with uploaded reference" />
+            </div>
+            <div>
+              <label for="jewelry">Joyería</label>
+              <select id="jewelry"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="makeup">Maquillaje</label>
+            <select id="makeup"></select>
+          </div>
+        </div>
+
+        <div class="tabpane" id="tab-uniforme">
+          <h2>Uniforme</h2>
+          <div class="field two">
+            <div>
+              <label for="primaryColor">Color principal vestido</label>
+              <select id="primaryColor"></select>
+            </div>
+            <div>
+              <label for="secondaryColor">Color secundario</label>
+              <select id="secondaryColor"></select>
+            </div>
+          </div>
+
+          <div class="rulebox">
+            <strong>Reglas activas</strong>
+            <span>El piping del half apron usa siempre el mismo color que el vestido.</span>
+            <span>El piping del uniforme queda por defecto en blanco.</span>
+          </div>
+
+          <div class="field">
+            <label for="fabric">Tejido</label>
+            <select id="fabric"></select>
+          </div>
+
+          <div class="field two">
+            <div>
+              <label for="apron">Delantal</label>
+              <select id="apron"></select>
+            </div>
+            <div>
+              <label for="uniformPiping">Piping uniforme</label>
+              <select id="uniformPiping"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpane" id="tab-escena">
+          <h2>Escena</h2>
+          <div class="field">
+            <label for="location">Escenario</label>
+            <select id="location"></select>
+          </div>
+          <div class="field">
+            <label for="activity">Tarea</label>
+            <select id="activity"></select>
+          </div>
+          <div class="field two">
+            <div>
+              <label for="moment">Momento narrativo</label>
+              <select id="moment"></select>
+            </div>
+            <div>
+              <label for="light">Luz</label>
+              <select id="light"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpane" id="tab-composicion">
+          <h2>Composición</h2>
+          <div class="field two">
+            <div>
+              <label for="shot">Encuadre</label>
+              <select id="shot"></select>
+            </div>
+            <div>
+              <label for="format">Formato</label>
+              <select id="format"></select>
+            </div>
+          </div>
+          <div class="field two">
+            <div>
+              <label for="camera">Cámara</label>
+              <select id="camera"></select>
+            </div>
+            <div>
+              <label for="composition">Posición en encuadre</label>
+              <select id="composition"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpane" id="tab-actuacion">
+          <h2>Actuación</h2>
+          <div class="field two">
+            <div>
+              <label for="pose">Postura</label>
+              <select id="pose"></select>
+            </div>
+            <div>
+              <label for="gaze">Mirada</label>
+              <select id="gaze"></select>
+            </div>
+          </div>
+          <div class="field two">
+            <div>
+              <label for="orientation">Orientación corporal</label>
+              <select id="orientation"></select>
+            </div>
+            <div>
+              <label for="emotion">Estado emocional</label>
+              <select id="emotion"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" type="button">Generar prompt</button>
+          <button id="randomSceneBtn" type="button" class="secondary">Random Scene</button>
+          <button id="randomAllBtn" type="button" class="secondary">Random All</button>
+          <button id="copyBtn" type="button" class="light">Copiar</button>
+        </div>
+
+        <details class="preset-box">
+          <summary>Presets</summary>
+          <div class="preset-row">
+            <input id="presetName" placeholder="Nombre del preset" />
+            <button id="savePresetBtn" type="button" class="smallbtn">Guardar</button>
+          </div>
+          <div class="preset-row">
+            <select id="presetList"></select>
+            <button id="loadPresetBtn" type="button" class="smallbtn">Cargar</button>
+            <button id="deletePresetBtn" type="button" class="smallbtn danger">Borrar</button>
+          </div>
+        </details>
+
+        <div id="status" class="status">App cargada.</div>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="output-head">
+          <h2>Prompt generado</h2>
+          <span id="promptStats"></span>
+        </div>
+        <textarea id="output" spellcheck="false"></textarea>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
